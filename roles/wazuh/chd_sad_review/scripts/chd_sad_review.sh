@@ -36,16 +36,30 @@ END_EPOCH="$(date -d "$END_TIME" +%s)" || { echo "ERROR: Fecha de fin no válida
 filter_alerts() {
     # Prefiltro textual barato: alerts.json puede pesar varios GB; jq solo recibe las
     # líneas que mencionan el requisito.
+    # -R + alerts: si Wazuh corta una alerta a medio escribir (reinicio de analysisd), la
+    # siguiente queda pegada en la misma línea ('..."gdpr":["I{"timestamp":...}'). En vez
+    # de abortar el reporte, se descarta el fragmento truncado y se recuperan las alertas
+    # completas que vengan detrás.
     # epoch: "2026-11-13T06:00:01.123+0000" -> segundos Unix, respetando el offset.
-    { grep -F "\"$PCI_DSS_REQUIREMENT\"" || true; } | jq -c \
+    { grep -F "\"$PCI_DSS_REQUIREMENT\"" || true; } | jq -R -c \
         --arg req "$PCI_DSS_REQUIREMENT" \
         --argjson start "$START_EPOCH" \
         --argjson t_end "$END_EPOCH" \
-        'def epoch:
+        'def alerts:
+            . as $line
+            | (fromjson? // (
+                "{\"timestamp\":" as $sep
+                | ($line | split($sep)) as $parts
+                | range(1; $parts | length) as $i
+                | first(range($i; $parts | length) as $j
+                        | $sep + ($parts[$i:$j + 1] | join($sep))
+                        | fromjson?)));
+        def epoch:
             (.[0:19] | strptime("%Y-%m-%dT%H:%M:%S") | mktime)
             - ((capture("(?<s>[+-])(?<h>[0-9]{2}):?(?<m>[0-9]{2})$") // {s: "+", h: "00", m: "00"})
                | (if .s == "-" then -1 else 1 end) * ((.h | tonumber) * 3600 + (.m | tonumber) * 60));
-        select(
+        alerts
+        | select(
             ((.rule.pci_dss? // []) | index($req)) != null
             and ((.timestamp | type) == "string")
             and ((.timestamp | epoch) as $t | $t >= $start and $t <= $t_end)
