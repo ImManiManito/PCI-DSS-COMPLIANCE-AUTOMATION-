@@ -4,6 +4,9 @@
 #   ansible-vault encrypt vars/vault.yml
 # Editar después de cifrado:
 #   ansible-vault edit vars/vault.yml
+#
+# *_mail_to admite varios destinatarios: un solo string separado por comas,
+#   p. ej. "uno@dominio.com, dos@dominio.com"  (NO usar lista YAML).
 
 # ---------------------------------------------------------------------------
 # Wazuh

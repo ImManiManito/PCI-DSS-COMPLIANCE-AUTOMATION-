@@ -11,7 +11,7 @@
 
 - name: Checkpoint Block-Acceptance - Definir nombre de la evidencia
   ansible.builtin.set_fact:
-    checkpoint_block_acceptance_file: "Block-Acceptance_{{ checkpoint_block_acceptance_range.start_date }}_a_{{ checkpoint_block_acceptance_range.end_date }}.csv"
+    checkpoint_block_acceptance_file: "bloqueo-aceptacion.csv"
 
 # La evidencia solo existe en un directorio temporal privado (0700) mientras se envía:
 # en cuanto postfix acepta el correo (o si algo falla) se elimina del servidor.
