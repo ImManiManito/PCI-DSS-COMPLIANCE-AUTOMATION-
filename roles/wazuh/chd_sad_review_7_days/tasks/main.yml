@@ -61,7 +61,8 @@
         label: "{{ item.req }} - {{ item.name }}"
       register: wazuh_chd_sad_review_7d_result
       changed_when: false
-      timeout: 300
+      # 7 días de alertas por requisito: mucho más tiempo que el reporte diario (300 s).
+      timeout: 3600
 
     - name: Wazuh CHD SAD Review 7 días - Enviar evidencia por correo
       ansible.builtin.command:

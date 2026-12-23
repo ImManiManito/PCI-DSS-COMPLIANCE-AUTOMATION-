@@ -48,7 +48,7 @@
       register: wazuh_general_7d_result
       changed_when: false
       # Sin filtro se procesan todas las alertas de la semana: más tiempo que los reportes filtrados.
-      timeout: 1800
+      timeout: 7200
 
     - name: Wazuh Eventos generales 7 días - Enviar evidencia por correo
       ansible.builtin.command:

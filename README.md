@@ -79,7 +79,7 @@ Ranges only include days that have already ended, and consecutive runs are conti
 
 - **FortiGate**: the device-local dates touched by the range are queried, and the parser trims by `eventtime` (epoch), independent of the device time zone.
 - **Check Point**: the range is sent to the API in UTC.
-- **Wazuh**: the current `alerts.json` and the archived files (`YYYY/Mon/ossec-alerts-DD.json.gz`) are read, and each alert is trimmed by its `timestamp`, honoring its offset.
+- **Wazuh**: the current `alerts.json` and the archived files (`YYYY/Mon/ossec-alerts-DD.json.gz`) are read, and each alert is trimmed by its `timestamp`, honoring its offset. If the CSV files do not fit in one email (postfix `message_size_limit`), they are sent as `.zip` files with the same name.
 
 Evidence shows each event's time in CDMX, newest first.
 

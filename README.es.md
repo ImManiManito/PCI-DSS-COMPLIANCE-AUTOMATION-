@@ -79,7 +79,7 @@ Los rangos solo incluyen días ya terminados y las corridas consecutivas quedan 
 
 - **FortiGate**: se consultan las fechas locales del equipo que toca el rango y el parser recorta con `eventtime` (epoch), sin depender de la zona horaria del equipo.
 - **Check Point**: el rango se envía a la API en UTC.
-- **Wazuh**: se leen el `alerts.json` del día y los archivos archivados (`AAAA/Mes/ossec-alerts-DD.json.gz`) y se recorta por el `timestamp` de cada alerta, respetando su offset.
+- **Wazuh**: se leen el `alerts.json` del día y los archivos archivados (`AAAA/Mes/ossec-alerts-DD.json.gz`) y se recorta por el `timestamp` de cada alerta, respetando su offset. Si los CSV no caben en un correo (`message_size_limit` de postfix), se envían comprimidos en `.zip` con el mismo nombre.
 
 La evidencia muestra la hora de cada evento en CDMX, del más reciente al más antiguo.
 

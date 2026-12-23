@@ -51,7 +51,7 @@
         ansible_pipelining: false
       register: wazuh_logs_3m_result
       changed_when: false
-      # Todas las alertas de 90 días: mucho más tiempo que el reporte semanal (1800 s).
+      # Todas las alertas de 90 días: más tiempo que el reporte semanal (7200 s).
       timeout: 14400
 
     # 90 días de alertas no caben en un correo como CSV: se comprime en .zip (el CSV se
